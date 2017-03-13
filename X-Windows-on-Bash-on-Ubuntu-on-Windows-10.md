@@ -20,4 +20,25 @@ sudo sed -i 's$<listen>.*</listen>$<listen>tcp:host=localhost,port=0</listen>$' 
 echo "export DISPLAY=:0.0" >> ~/.bashrc
 ```
 
-Run linux programs!
+## Creating Shortcuts
+
+- Create hide.js
+
+```javascript
+var objShell = new ActiveXObject('WScript.Shell');
+var args = [];
+for (var i = 0; i < WScript.arguments.length; i++) {
+  args[i] = WScript.arguments(i);
+}
+var cmd = '"' + args.join('" "') + '"';
+objShell.run(cmd, 0, true);
+```
+
+## Run linux programs!
+
+- Create shortcut
+
+```
+C:\Windows\System32\wscript.exe C:\users\Santa\hide.js C:\Windows\System32\bash.exe -c "export DISPLAY=:0.0; terminator"
+```
+
